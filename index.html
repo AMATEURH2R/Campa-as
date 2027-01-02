@@ -6,11 +6,13 @@
   <title>Mis Campañas</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #140f23; color: #fff; max-width: 960px; margin: 32px auto; padding: 0 16px; }
-    nav { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-    nav a { color: #fff; text-decoration: none; background: #22193b; padding: 8px 14px; border-radius: 8px; }
-    section { margin-top: 32px; }
-    .redes { display: flex; gap: 10px; flex-wrap: wrap; }
-    .redes a { background: #332559; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    nav { display: flex; flex-direction: column; gap: 10px; max-width: 240px; margin-bottom: 28px; }
+    nav button { color: #fff; font: inherit; text-align: left; background: #22193b; border: 1px solid #453375; padding: 12px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    nav button.activa { background: #ff3ea5; border-color: #ff3ea5; }
+    .vista { display: none; margin-top: 24px; }
+    .vista.activa { display: block; }
+    .redes { display: flex; flex-direction: column; gap: 10px; max-width: 240px; }
+    .redes a { background: #332559; color: #fff; text-decoration: none; padding: 12px 18px; border-radius: 10px; font-weight: 600; }
     .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
     .filtros button { background: #22193b; color: #fff; border: 1px solid #453375; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
     .filtros button.activa { background: #ff3ea5; border-color: #ff3ea5; }
@@ -21,12 +23,13 @@
 </head>
 <body>
   <h1>Mi Canal</h1>
+
   <nav>
-    <a href="#redes">01 Redes</a>
-    <a href="#campanas">02 Campañas</a>
+    <button data-vista="redes" class="activa">Redes</button>
+    <button data-vista="campanas">Campañas</button>
   </nav>
 
-  <section id="redes">
+  <section id="redes" class="vista activa">
     <h2>Redes</h2>
     <div class="redes">
       <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
@@ -36,7 +39,7 @@
     </div>
   </section>
 
-  <section id="campanas">
+  <section id="campanas" class="vista">
     <h2>Campañas</h2>
     <div class="filtros" id="filtros"></div>
     <div id="lista" class="grid"></div>
@@ -51,6 +54,17 @@
 
     const categorias = ["Todas", ...new Set(campanas.map(c => c.categoria))];
     let activa = "Todas";
+
+    function abrirVista(nombre) {
+      document.querySelectorAll(".vista").forEach(v => v.classList.remove("activa"));
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("activa"));
+      document.getElementById(nombre).classList.add("activa");
+      document.querySelector(`nav button[data-vista="${nombre}"]`).classList.add("activa");
+    }
+
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.onclick = () => abrirVista(btn.dataset.vista);
+    });
 
     function pintarFiltros() {
       const cont = document.getElementById("filtros");
