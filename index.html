@@ -1,3 +1,80 @@
 <!doctype html>
-<section id="redes">
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mis Campañas</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #140f23; color: #fff; max-width: 960px; margin: 32px auto; padding: 0 16px; }
+    nav { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    nav a { color: #fff; text-decoration: none; background: #22193b; padding: 8px 14px; border-radius: 8px; }
+    section { margin-top: 32px; }
+    .redes { display: flex; gap: 10px; flex-wrap: wrap; }
+    .redes a { background: #332559; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+    .filtros button { background: #22193b; color: #fff; border: 1px solid #453375; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+    .filtros button.activa { background: #ff3ea5; border-color: #ff3ea5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: #22193b; border-radius: 12px; padding: 16px; }
+    .card a { display: inline-block; margin-top: 10px; background: #ff3ea5; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Mi Canal</h1>
+  <nav>
+    <a href="#redes">01 Redes</a>
+    <a href="#campanas">02 Campañas</a>
+  </nav>
+
+  <section id="redes">
+    <h2>Redes</h2>
+    <div class="redes">
+      <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.twitch.tv" target="_blank" rel="noopener">Twitch</a>
+      <a href="https://kick.com" target="_blank" rel="noopener">Kick</a>
+      <a href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </section>
+
   <section id="campanas">
+    <h2>Campañas</h2>
+    <div class="filtros" id="filtros"></div>
+    <div id="lista" class="grid"></div>
+  </section>
+
+  <script>
+    const campanas = [
+      { titulo: "Halo: Reach", plataforma: "Xbox", categoria: "FPS", url: "https://www.youtube.com" },
+      { titulo: "Gears of War", plataforma: "PC / Xbox", categoria: "Acción", url: "https://www.twitch.tv" },
+      { titulo: "Resident Evil 4", plataforma: "PC", categoria: "Terror", url: "https://www.youtube.com" }
+    ];
+
+    const categorias = ["Todas", ...new Set(campanas.map(c => c.categoria))];
+    let activa = "Todas";
+
+    function pintarFiltros() {
+      const cont = document.getElementById("filtros");
+      cont.innerHTML = categorias.map(cat =>
+        `<button class="${cat === activa ? "activa" : ""}" data-cat="${cat}">${cat}</button>`
+      ).join("");
+      cont.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => { activa = btn.dataset.cat; pintarFiltros(); pintarCampanas(); };
+      });
+    }
+
+    function pintarCampanas() {
+      const filtradas = activa === "Todas" ? campanas : campanas.filter(c => c.categoria === activa);
+      document.getElementById("lista").innerHTML = filtradas.map(c => `
+        <div class="card">
+          <small>${c.categoria} · ${c.plataforma}</small>
+          <h3>${c.titulo}</h3>
+          <a href="${c.url}" target="_blank" rel="noopener">Ver campaña</a>
+        </div>
+      `).join("");
+    }
+
+    pintarFiltros();
+    pintarCampanas();
+  </script>
+</body>
+</html>
