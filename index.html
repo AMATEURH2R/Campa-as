@@ -3,60 +3,156 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mis Campañas</title>
+  <title>Mis Campañas — Sakuraav</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #140f23; color: #fff; max-width: 960px; margin: 32px auto; padding: 0 16px; }
-    .portada { width: 100%; max-height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 20px; display: block; }
-    nav { display: flex; flex-direction: row; justify-content: center; gap: 32px; flex-wrap: wrap; margin-bottom: 28px; }
-    nav button { color: #fff; font: inherit; background: #22193b; border: 1px solid #453375; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    nav button.activa { background: #ff3ea5; border-color: #ff3ea5; }
-    .vista { display: none; margin-top: 24px; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      margin: 0;
+      padding: 36px 20px 64px;
+      background:
+        linear-gradient(rgba(15, 9, 26, 0.68), rgba(15, 9, 26, 0.82)),
+        url("portadaM.jpg") center / cover fixed no-repeat;
+    }
+    .contenedor {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: 0.03em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+    }
+    nav {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    nav button {
+      color: #fff;
+      font: inherit;
+      background: rgba(34, 25, 59, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 120, 190, 0.45);
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    nav button.activa {
+      background: #ff3ea5;
+      border-color: #ff3ea5;
+    }
+    .vista { display: none; margin-top: 20px; }
     .vista.activa { display: block; }
-    #redes.activa { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-    .redes { display: flex; flex-direction: column; gap: 10px; width: 240px; }
-    .redes a { background: #332559; color: #fff; text-decoration: none; padding: 12px 18px; border-radius: 10px; font-weight: 600; text-align: center; }
-    .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
-    .filtros button { background: #22193b; color: #fff; border: 1px solid #453375; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
-    .filtros button.activa { background: #ff3ea5; border-color: #ff3ea5; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: #22193b; border-radius: 12px; padding: 16px; }
-    .card a { display: inline-block; margin-top: 10px; background: #ff3ea5; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; }
+    #redes.activa {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+    .redes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 250px;
+    }
+    .redes a {
+      background: rgba(51, 37, 89, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .filtros {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0 20px;
+    }
+    .filtros button {
+      background: rgba(34, 25, 59, 0.78);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .filtros button.activa {
+      background: #ff3ea5;
+      border-color: #ff3ea5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: rgba(34, 25, 59, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 12px;
+      background: #ff3ea5;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
-  <h1>Sakuraav</h1>
-  <img src="portadaM.jpg" alt="Portada de Mi Canal" class="portada" />
+  <div class="contenedor">
+    <h1>Sakuraav</h1>
 
-  <nav>
-    <button data-vista="redes" class="activa">Redes</button>
-    <button data-vista="campanas">Campañas</button>
-    <button data-vista="envivo">En vivo</button>
-  </nav>
+    <nav>
+      <button data-vista="redes" class="activa">Redes</button>
+      <button data-vista="campanas">Campañas</button>
+      <button data-vista="envivo">En vivo</button>
+    </nav>
 
-  <section id="redes" class="vista activa">
-    <h2>Redes</h2>
-    <div class="redes">
-      <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.twitch.tv" target="_blank" rel="noopener">Twitch</a>
-      <a href="https://kick.com" target="_blank" rel="noopener">Kick</a>
-      <a href="https://discord.com" target="_blank" rel="noopener">Discord</a>
-    </div>
-  </section>
+    <section id="redes" class="vista activa">
+      <h2>Redes</h2>
+      <div class="redes">
+        <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.twitch.tv" target="_blank" rel="noopener">Twitch</a>
+        <a href="https://kick.com" target="_blank" rel="noopener">Kick</a>
+        <a href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </section>
 
-  <section id="campanas" class="vista">
-    <h2>Campañas</h2>
-    <div class="filtros" id="filtros"></div>
-    <div id="lista" class="grid"></div>
-  </section>
+    <section id="campanas" class="vista">
+      <h2>Campañas</h2>
+      <div class="filtros" id="filtros"></div>
+      <div id="lista" class="grid"></div>
+    </section>
 
-  <section id="envivo" class="vista">
-    <h2>En vivo</h2>
-    <div class="card">
-      <small>Directos</small>
-      <h3>Mira el stream en vivo</h3>
-      <a href="https://www.twitch.tv" target="_blank" rel="noopener">Ir a Twitch</a>
-    </div>
-  </section>
+    <section id="envivo" class="vista">
+      <h2>En vivo</h2>
+      <div class="card">
+        <small>Directos</small>
+        <h3>Mira el stream en vivo</h3>
+        <a href="https://www.twitch.tv" target="_blank" rel="noopener">Ir a Twitch</a>
+      </div>
+    </section>
+  </div>
 
   <script>
     const campanas = [
