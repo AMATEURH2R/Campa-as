@@ -11,8 +11,10 @@
     nav button.activa { background: #ff3ea5; border-color: #ff3ea5; }
     .vista { display: none; margin-top: 24px; }
     .vista.activa { display: block; }
-    .redes { display: flex; flex-direction: column; gap: 10px; max-width: 240px; align-items: stretch; }
-    .redes a { background: #332559; color: #fff; text-decoration: none; padding: 12px 18px; border-radius: 10px; font-weight: 600; }
+    /* Redes alineadas del lado derecho */
+    #redes.activa { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+    .redes { display: flex; flex-direction: column; gap: 10px; width: 240px; }
+    .redes a { background: #332559; color: #fff; text-decoration: none; padding: 12px 18px; border-radius: 10px; font-weight: 600; text-align: center; }
     .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
     .filtros button { background: #22193b; color: #fff; border: 1px solid #453375; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
     .filtros button.activa { background: #ff3ea5; border-color: #ff3ea5; }
@@ -27,6 +29,7 @@
   <nav>
     <button data-vista="redes" class="activa">Redes</button>
     <button data-vista="campanas">Campañas</button>
+    <button data-vista="envivo">En vivo</button>
   </nav>
 
   <section id="redes" class="vista activa">
@@ -43,6 +46,15 @@
     <h2>Campañas</h2>
     <div class="filtros" id="filtros"></div>
     <div id="lista" class="grid"></div>
+  </section>
+
+  <section id="envivo" class="vista">
+    <h2>En vivo</h2>
+    <div class="card">
+      <small>Directos</small>
+      <h3>Mira el stream en vivo</h3>
+      <a href="https://www.twitch.tv" target="_blank" rel="noopener">Ir a Twitch</a>
+    </div>
   </section>
 
   <script>
